@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Repeated cell values are permitted if the resulting four signed differences are pairwise unequal.",
+      "clause": "signed-clockwise-differences",
+      "conclusion": "List.Pairwise with the inequality relation compares all pairs of the four signed differences.",
+      "definitions": "Coercing each entry to ℤ before subtraction yields v−u, z−v, w−z and u−w in the source order.",
+      "dependencies": "Uses Fin values, integer subtraction and List.Pairwise from Mathlib.",
+      "hypotheses": "The array entries have representatives 0, 1 and 2 as required by the OEIS definition.",
+      "nonvacuity": "The predicate is a concrete condition on every square and does not assume difference distinctness.",
+      "quantifiers": "All four entries are drawn independently from Fin 3 for purposes of the local predicate.",
+      "scope_and_credit": "Hardin’s NAME field in OEIS A209723 revision 11, line 157, gives this local rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 there is one row gap and four column gaps, so the minimum source height is included.",
+      "clause": "all-adjacent-squares",
+      "conclusion": "Every adjacent two by two square is checked in the exact top-left, top-right, bottom-left, bottom-right order.",
+      "definitions": "The matrix has n+1 rows and five columns. castSucc and succ select the two consecutive positions.",
+      "dependencies": "Uses the local difference predicate and Mathlib Matrix and Fin indexing.",
+      "hypotheses": "Each indexed entry is in Fin 3 and the four selected entries are passed to the signed predicate.",
+      "nonvacuity": "The count definition includes all matrices satisfying the predicate and the universal quantifiers are meaningful at every positive n.",
+      "quantifiers": "For each positive n, the universal quantifiers cover all n row gaps and four column gaps.",
+      "scope_and_credit": "This is the five-column ternary-array definition in Hardin’s NAME field, line 157.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n=0 auxiliary definition is unused by the conjectures and does not enter the constant coefficient.",
+      "clause": "quarter-count",
+      "conclusion": "The rational sequence value is exactly one quarter of the complete finite array cardinality.",
+      "definitions": "Nat.card counts the subtype of all labelled arrays satisfying the local predicate, and the result is divided by four in ℚ.",
+      "dependencies": "Depends on the preceding literal array definition and finite cardinality in Mathlib.",
+      "hypotheses": "There is no hypothesis fixing the first cell or identifying rotations, reflections or equivalent colorings.",
+      "nonvacuity": "The finite matrix type exists for every natural n, and Nat.card is the actual cardinality of its finite subtype.",
+      "quantifiers": "The count is defined for every natural index and every asserted sequence formula uses positive indices.",
+      "scope_and_credit": "Hardin’s NAME field explicitly specifies the factor 1/4, and OFFSET 1,1 fixes the positive domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is specified independently of a(0), and degree one uses the smallest OEIS index.",
+      "clause": "series-coefficients",
+      "conclusion": "The coefficient predicate exactly identifies the ordinary generating series beginning with x to the first power.",
+      "definitions": "PowerSeries ℚ is the formal series ring and coeff extracts its coefficient in a natural-number degree.",
+      "dependencies": "Uses the normalized count and the coefficient operations on Mathlib rational formal series.",
+      "hypotheses": "A source series has coefficient zero at degree zero and coefficient a(n) at every positive degree.",
+      "nonvacuity": "A separate existence conjunct in the target ensures that this coefficient specification has a witness.",
+      "quantifiers": "For every degree n at least one the rational coefficient is required to equal the literal normalized array count.",
+      "scope_and_credit": "The ordinary generating function in Barker’s 2018 FORMULA block and OFFSET 1,1 determine this interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the index is 2 and the formula yields 7, the second entry in the archived sequence.",
+      "clause": "positive-even-formula",
+      "conclusion": "Substituting n=2(m+1) makes n/2−1 equal m, giving exactly 3 times 2 to the m plus 4.",
+      "definitions": "The count is the normalized literal array count, and the power has rational base 2 with natural exponent m.",
+      "dependencies": "Uses only the normalized count and elementary rational powers with natural exponents.",
+      "hypotheses": "The positive even domain is encoded by the index itself, with no additional premise on the arrays.",
+      "nonvacuity": "The universally quantified equality must hold for the actual count at every positive even height.",
+      "quantifiers": "Every positive even n can be written uniquely as 2(m+1) with natural m, and every such m is included.",
+      "scope_and_credit": "Barker’s dated original conjecture at OEIS A209723 revision 11, FORMULA line 175.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the index is 1 and the formula yields 6, the first entry in the archived sequence.",
+      "clause": "positive-odd-formula",
+      "conclusion": "Substituting n=2m+1 gives exponent (n+1)/2=m+1 and constant +4 exactly as in the source.",
+      "definitions": "The term is the normalized count and the power has rational base 2 with natural exponent m+1.",
+      "dependencies": "Uses the normalized count and rational powers only, with no analytic limit or asymptotic assumption.",
+      "hypotheses": "Positivity and odd parity are guaranteed by the index substitution itself.",
+      "nonvacuity": "Each natural m produces an actual sequence equality with no conditional premise that could be empty.",
+      "quantifiers": "Every positive odd n can be written uniquely as 2m+1 with a natural m, and all such m are quantified.",
+      "scope_and_credit": "Barker’s dated original conjecture at OEIS A209723 revision 11, FORMULA line 178.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the indices are 4, 3, 2 and 1, which uses precisely the three initial terms 6, 7 and 8.",
+      "clause": "empirical-recurrence",
+      "conclusion": "The recurrence is an exact rational equality with coefficients 1, 2 and −2 and agrees with FORMULA.",
+      "definitions": "The terms at indices m+3, m+2 and m+1 are the preceding three normalized sequence counts.",
+      "dependencies": "Uses the literal array count and rational operations. Neither closed form is assumed as a hypothesis.",
+      "hypotheses": "The offset is one, so the recurrence begins at four where each preceding index is positive.",
+      "nonvacuity": "The recurrence is asserted unconditionally for the actual count at every index m+4.",
+      "quantifiers": "Every index n≥4 is uniquely m+4 for natural m, which ranges over all permitted recurrence indices.",
+      "scope_and_credit": "The empirical recurrence appears on line 166, before the dated Barker conjecture block, with no separate named contributor on that line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness includes degree zero as well as every positive coefficient without imposing convergence.",
+      "clause": "series-existence",
+      "conclusion": "The target explicitly requires a witness for the source coefficient predicate, as entailed by the generating-series question.",
+      "definitions": "The series is defined by zero constant coefficient and the actual normalized counts at positive degrees.",
+      "dependencies": "Depends on the coefficient predicate over PowerSeries ℚ and the normalized array count.",
+      "hypotheses": "The generating function is understood in the formal power-series ring indicated by the manuscript.",
+      "nonvacuity": "This existence conjunct prevents the next conjunct from holding merely because there is no source series.",
+      "quantifiers": "An existential statement asserts a rational formal power series with the prescribed coefficients.",
+      "scope_and_credit": "This formal existence requirement makes Barker’s ordinary generating function claim explicit in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant terms on both sides are zero and degree one is retained. No evaluation at a real or complex x is used.",
+      "clause": "generating-function",
+      "conclusion": "Multiplying by the invertible denominator gives precisely A(1−X)(1−2X²)=X(6+X−11X²), equivalent to the displayed fraction.",
+      "definitions": "The factors (1−X) and (1−2X²) form the denominator with constant coefficient 1, hence a unit in ℚ[[X]].",
+      "dependencies": "Uses the source series predicate and Mathlib rational formal-power-series algebra. The denominator invertibility follows from its constant coefficient.",
+      "hypotheses": "The only premise is that A has the source coefficients, and the previous conjunct asserts such a series exists.",
+      "nonvacuity": "The source coefficient predicate is inhabited by the prior obligation and fixes all coefficients of a formal series.",
+      "quantifiers": "The equality is required for every rational formal series that satisfies the source coefficient specification.",
+      "scope_and_credit": "Barker’s dated FORMULA conjecture at revision 11, line 172, is the exact ordinary generating identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2fc5c85356d2ac9a611beffa012f260971d637ec55168bf7de3faea9b755da77",
+  "repository": "lean4human/L4H-20261210-192423-687B-HardinBarkerA209723EdgeDifferences",
+  "reviewer_operation": "site-review-JqBjY62ELAoNAps6hmqiw6-f6-uILuUPNSq8CsqK2l4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete archived OEIS A209723 revision 11, including NAME, OFFSET, FORMULA, the initial terms, examples, cross-references and author/date fields. The frozen English manuscript and both decoded publication translations express the complete four formula lines: two parity branches, the empirical recurrence and the ordinary generating function with positive starting index. The Lean proposition has five obligations because the generating function includes source-series existence and the identity for every series with the prescribed coefficients. The four local definitions preserve signed differences, contiguous squares, labelled count with division by four, and the coefficient specification. The archived cross-reference to A029744 reports an alternate shifted expression for this sequence, and the related three-column problem A209721 has independent source and catalogue coordinates. The other-width and related-result references introduce no additional independent conjecture within A209723 itself. The fixed TrureTuring declaration has the same complete target after definition renaming and is credited as its prior solution. The bilingual decoded spans exactly match the supplied KaTeX 0.19.1 records with empty warnings. The frozen manuscript English mathematical spans are identical to the corresponding recorded English spans.",
+  "source_digest": "dcc68c8725c326a7ab02a6bf0b9e81ac051f77251d6b1d6fd50bfd278a6fe942",
+  "target_id": "proposition"
+}
