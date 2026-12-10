@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192423-687B-HardinBarkerA209723EdgeDifferences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the array count $a(n)$ satisfy both formulas below for all integers $n\\ge 1$?\n\n$$a(n)=\\begin{cases}3\\cdot 2^{n/2-1}+4 & n\\text{ even},\\\\2^{(n+1)/2}+4 & n\\text{ odd}.\\end{cases}$$\n\nDoes it satisfy the recurrence below for every integer $n\\ge 4$?\n\n$$a(n)=a(n-1)+2a(n-2)-2a(n-3).$$\n\nDoes its ordinary generating function have the following expression in $\\mathbb{Q}[[x]]$?\n\n$$\\sum_{n\\ge 1}a(n)x^n=\\frac{x(6+x-11x^2)}{(1-x)(1-2x^2)}.$$",
+          "title": "Hardin–Barker formulas for five-column arrays (OEIS A209723)",
+          "value": "The formulas give the exact count at every positive height using a local constraint on each adjacent square."
+        },
+        "zh": {
+          "statement": "对所有整数 $n\\ge 1$，数组计数 $a(n)$ 是否满足下面的奇偶公式？\n\n$$a(n)=\\begin{cases}3\\cdot 2^{n/2-1}+4 & n\\text{ 为偶数},\\\\2^{(n+1)/2}+4 & n\\text{ 为奇数}.\\end{cases}$$\n\n对每个整数 $n\\ge 4$，是否有以下递推关系？\n\n$$a(n)=a(n-1)+2a(n-2)-2a(n-3).$$\n\n它的普通生成函数在形式幂级数环 $\\mathbb{Q}[[x]]$ 中是否具有下列表达式？\n\n$$\\sum_{n\\ge 1}a(n)x^n=\\frac{x(6+x-11x^2)}{(1-x)(1-2x^2)}.$$",
+          "title": "五列数组计数的 Hardin–Barker 公式（OEIS A209723）",
+          "value": "这些公式精确给出每个高度的数组数，局部约束施加在每个相邻的正方形子块上。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin",
+          "Colin Barker"
+        ],
+        "locator": "OEIS A209723 revision 11, NAME (%N) and OFFSET (%O) for the count and its indexing. FORMULA (%F), “Empirical: a(n) = a(n-1) + 2*a(n-2) - 2*a(n-3)” and the 12 July 2018 section beginning “Conjectures from _Colin Barker_”.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin contributed the sequence and its array-counting definition on 12 March 2012. The entry labels its recurrence empirical and credits Colin Barker with the parity formulas and ordinary generating function on 12 July 2018. N. J. A. Sloane recorded the corresponding shift of A029744 on 14 July 2022. The cited fixed TrureTuring declaration proves the full five-column claim.",
+        "revision": "6ed2d48ac65fc02adbe35c85cfd7e56678190d64",
+        "sha256": "dcc68c8725c326a7ab02a6bf0b9e81ac051f77251d6b1d6fd50bfd278a6fe942"
+      },
+      "state": "preparing",
+      "target_digest": "13f2834e6729f50c04998c4fb89c02dcd05d9daa498edb47434c3de700f97327"
+    }
+  }
 }
