@@ -24,6 +24,30 @@
           "value": "这些公式精确给出每个高度的数组数，局部约束施加在每个相邻的正方形子块上。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=1 and n=2 the odd and even formulas give the archived initial terms 6 and 7. The first recurrence index is 4. The series constant coefficient is zero independently of the auxiliary count at n=0.",
+        "correspondence": {
+          "conclusion": "All five conjuncts of wishpool_target_prop assert the positive even formula, positive odd formula, recurrence at every index at least four, existence of the source series, and its cross-multiplied generating identity.",
+          "correspondence": "Natural index substitutions give exactly the source positive parity and recurrence domains. The rational formal-series denominator has constant coefficient one, so multiplying by it preserves the generating-function equality.",
+          "definitions": "The frozen definitions encode signed integer clockwise differences, every consecutive square in a matrix with five columns, rational division of finite labelled-array cardinality by four, and the ordinary series coefficients.",
+          "hypotheses": "All array entries range over Fin 3. The count assertions cover every positive even and odd index and the recurrence domain begins at four. The source-series identity uses precisely the defined coefficient predicate.",
+          "reviewer": "site-review-JqBjY62ELAoNAps6hmqiw6-f6-uILuUPNSq8CsqK2l4",
+          "scope": "The target is the five-column OEIS conjecture and recurrence. The other-width cross-references identify distinct enumeration problems. Hardin’s source definition and Barker’s dated conjectures retain their respective credit.",
+          "source_statement": "OEIS A209723 revision 11, NAME line 157, OFFSET line 211, empirical FORMULA line 166 and Barker’s dated FORMULA block lines 169–181 jointly specify the complete target."
+        },
+        "dependencies": "The target has only Mathlib imports and its local definitions. Its four definitions and proposition agree with the fixed upstream definitions up to declaration names and comments. The upstream result is cited independently for the proof stage.",
+        "domains": "Fin 3 entries in a matrix with n+1 rows and five columns, natural indices with n≥1, recurrence indices n≥4, rational sequence values and PowerSeries ℚ.",
+        "evidence": {
+          "audit_sha256": "74c9282efc11b3325787f2071f94fce061b98f7bd38a7f02129bc01f61b124c6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2fc5c85356d2ac9a611beffa012f260971d637ec55168bf7de3faea9b755da77"
+        },
+        "nonvacuity": "The finite-array subtype defines a genuine cardinality at each height. The formula and recurrence obligations are unconditional universal statements, and existence of the source series is a separate explicit conjunct.",
+        "preparer": "site-publication-6ed2d48ac65fc02adbe35c85cfd7e56678190d64",
+        "reviewer": "site-review-JqBjY62ELAoNAps6hmqiw6-f6-uILuUPNSq8CsqK2l4",
+        "source_sha256": "dcc68c8725c326a7ab02a6bf0b9e81ac051f77251d6b1d6fd50bfd278a6fe942",
+        "target_digest": "13f2834e6729f50c04998c4fb89c02dcd05d9daa498edb47434c3de700f97327"
+      },
       "source": {
         "authors": [
           "R. H. Hardin",
@@ -35,7 +59,7 @@
         "revision": "6ed2d48ac65fc02adbe35c85cfd7e56678190d64",
         "sha256": "dcc68c8725c326a7ab02a6bf0b9e81ac051f77251d6b1d6fd50bfd278a6fe942"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "13f2834e6729f50c04998c4fb89c02dcd05d9daa498edb47434c3de700f97327"
     }
   }
